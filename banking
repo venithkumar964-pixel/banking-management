@@ -1,0 +1,82 @@
+class Account:
+    def __init__(self, id, name):
+        self.id = id
+        self.name = name
+        self.balance = 0
+        self.transactions = []
+
+
+accounts = {}
+next_id = 1
+
+
+def create_account(name):
+    global next_id
+    accounts[next_id] = Account(next_id, name)
+    print("Account ID:", next_id)
+    next_id += 1
+
+
+def deposit(id, amount):
+    accounts[id].balance += amount
+    accounts[id].transactions.append(("Deposit", amount))
+    print("Deposited")
+
+
+def withdraw(id, amount):
+    if accounts[id].balance < amount:
+        print("Not enough balance")
+        return
+
+    accounts[id].balance -= amount
+    accounts[id].transactions.append(("Withdraw", amount))
+    print("Withdrawn")
+
+
+def balance(id):
+    print("Balance:", accounts[id].balance)
+
+
+def transfer(from_id, to_id, amount):
+    if accounts[from_id].balance < amount:
+        print("Not enough balance")
+        return
+
+    accounts[from_id].balance -= amount
+    accounts[to_id].balance += amount
+    print("Transferred")
+
+
+while True:
+    print("\n1.Create 2.Deposit 3.Withdraw 4.Balance")
+    print("5.Transfer 6.Exit")
+
+    choice = int(input("Choice: "))
+
+    if choice == 1:
+        create_account(input("Name: "))
+
+    elif choice == 2:
+        id = int(input("ID: "))
+        amount = float(input("Amount: "))
+        deposit(id, amount)
+
+    elif choice == 3:
+        id = int(input("ID: "))
+        amount = float(input("Amount: "))
+        withdraw(id, amount)
+
+    elif choice == 4:
+        balance(int(input("ID: ")))
+
+    elif choice == 5:
+        from_id = int(input("From ID: "))
+        to_id = int(input("To ID: "))
+        amount = float(input("Amount: "))
+        transfer(from_id, to_id, amount)
+
+    elif choice == 6:
+        break
+
+    else:
+        print("Invalid choice")
